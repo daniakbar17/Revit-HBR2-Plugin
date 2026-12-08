@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>HBR 2 Rebar Builder</Name>
+    <Assembly>BoredpileRebarBuilder\BoredpileRebarBuilder.dll</Assembly>
+    <AddInId>7A4E9C2D-8B1F-4E6A-9D3C-5F2B1A8E4C7D</AddInId>
+    <FullClassName>BoredpileRebarBuilder.App</FullClassName>
+    <VendorId>DANI</VendorId>
+    <VendorDescription>Dani Workspace BIM Tools</VendorDescription>
+  </AddIn>
+</RevitAddIns>

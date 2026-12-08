@@ -1,0 +1,125 @@
+{
+  "PresetName": "HBR2-Pilecap-P147S",
+  "UseHostCovers": true,
+  "CoverTop_mm": 75.0,
+  "CoverBot_mm": 75.0,
+  "CoverSide_mm": 75.0,
+  "TopTransversal": {
+    "Enabled": true,
+    "BarTypeName": "C1",
+    "ShapeName": "M_17",
+    "BarDiameter_mm": 15.9,
+    "Spacing_mm": 150.0
+  },
+  "TopLongitudinal": {
+    "Enabled": true,
+    "SegmentABarTypeName": "C2a",
+    "SegmentBBarTypeName": "C2b",
+    "ShapeName": "M_17A",
+    "UnsplicedShapeName": "M_17",
+    "BarDiameter_mm": 15.9,
+    "Spacing_mm": 100.0,
+    "AutoSpliceIfExceedsMaxBarLength": true,
+    "MaxBarLength_mm": 12000.0,
+    "LapLength_mm": 900.0,
+    "ShortSegmentOuterLength_mm": 2500.0
+  },
+  "BottomLongitudinal": {
+    "Enabled": true,
+    "StraightBarTypeName": "C3a",
+    "StraightShapeName": "M_00",
+    "ShortSpliceBarTypeName": "C3b",
+    "LongSpliceBarTypeName": "C3c",
+    "SpliceShapeName": "M_17A",
+    "BarDiameter_mm": 32.3,
+    "Spacing_mm": 100.0,
+    "VerticalLegHeightFromBottom_mm": 1000.0,
+    "SpliceShortOuterLength_mm": 1530.0,
+    "SpliceLongOuterLength_mm": 11000.0,
+    "AutoSpliceFallback": true,
+    "MaxBarLength_mm": 12000.0,
+    "LapLength_mm": 1280.0
+  },
+  "BottomTransversal": {
+    "Enabled": true,
+    "BarTypeName": "C4",
+    "ShapeName": "M_17",
+    "BarDiameter_mm": 32.3,
+    "Spacing_mm": 150.0,
+    "LegTotalDim_mm": 840.0
+  },
+  "SideSkin": {
+    "Enabled": true,
+    "EndBarTypeName": "C5",
+    "EndShapeName": "M_17",
+    "SideBarTypeName": "C5a",
+    "SideShapeName": "M_00",
+    "BarDiameter_mm": 15.9,
+    "CountPerFace": 7,
+    "C5YInsetFromOuterFace_mm": 96.8,
+    "C5LegIntoSpan_mm": 1478.2,
+    "C5ZBottom_mm": -2088.0,
+    "C5ZTop_mm": -287.0,
+    "C5aOverlapWithC5_mm": 975.0,
+    "C5aZBottom_mm": -2057.2,
+    "C5aZTop_mm": -315.5
+  },
+  "ShearTie": {
+    "Enabled": true,
+    "BarTypeName": "C6",
+    "ShapeName": "M_T9",
+    "BarDiameter_mm": 15.9,
+    "SpacingX_mm": 300.0,
+    "SpacingY_mm": 300.0,
+    "RowEdgeMargin_mm": 450.0,
+    "StartHookTypeName": "Stirrup/Tie Seismic - 135 deg.",
+    "EndHookTypeName": "Stirrup/Tie - 90 deg.",
+    "AutoCutoutAroundPilesAndPier": true,
+    "PileClearance_mm": 50.0,
+    "PierClearance_mm": 100.0,
+    "ExcludeBeyondOuterPiles": true
+  },
+  "SupportChair": {
+    "Enabled": true,
+    "BarTypeName": "C7",
+    "ShapeName": "M_26",
+    "BarDiameter_mm": 25.4,
+    "BottomOffset_mm": 25.0,
+    "TopCover_mm": 75.0,
+    "TopFlatDimD_mm": 500.0,
+    "HookTypeName": "Standard - 90 deg.",
+    "Rows": [
+      {
+        "Name": "Inner-S",
+        "YCenter_mm": -2885.0,
+        "XSpan_mm": 4561.3,
+        "Count": 3
+      },
+      {
+        "Name": "Inner-N",
+        "YCenter_mm": 2885.0,
+        "XSpan_mm": 4561.3,
+        "Count": 3
+      },
+      {
+        "Name": "Outer-S",
+        "YCenter_mm": -4480.0,
+        "XSpan_mm": 1879.4,
+        "Count": 2
+      },
+      {
+        "Name": "Outer-N",
+        "YCenter_mm": 4480.0,
+        "XSpan_mm": 1879.4,
+        "Count": 2
+      }
+    ]
+  },
+  "Naming": {
+    "CommentTagPrefix": "PCBuilder:",
+    "ReplaceExistingBuilderBars": true,
+    "ScheduleMark": "",
+    "SetPartitionFromHostName": true,
+    "SetUnobscuredInActive3D": true
+  }
+}

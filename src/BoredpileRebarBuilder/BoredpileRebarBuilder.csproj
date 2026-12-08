@@ -1,0 +1,110 @@
+<!--
+  TreatAsLocalProperty="TargetFramework": RevitYear is the single switch for the TFM.
+  It keeps a TargetFramework global property (for example one coming from a
+  ProjectReference build) from forcing net10.0-windows into a Revit 2025/2026 build.
+-->
+<Project TreatAsLocalProperty="TargetFramework">
+
+  <!--
+    Boredpile Rebar Builder - multi-version build (Revit 2025 / 2026 / 2027).
+
+      dotnet build .\src\BoredpileRebarBuilder\BoredpileRebarBuilder.csproj -c Release -p:RevitYear=2025
+      dotnet build .\src\BoredpileRebarBuilder\BoredpileRebarBuilder.csproj -c Release -p:RevitYear=2026
+      dotnet build .\src\BoredpileRebarBuilder\BoredpileRebarBuilder.csproj -c Release            (RevitYear=2027)
+
+    Version matrix:
+      Revit 2025 -> net8.0-windows  + Nice3point.Revit.Api.* 2025.4.60
+      Revit 2026 -> net8.0-windows  + Nice3point.Revit.Api.* 2026.4.10
+      Revit 2027 -> net10.0-windows + local RevitAPI.dll from $(RevitApiDir) (NuGet 2027.0.0 fallback)
+
+    RevitApiDir wins when set; otherwise RevitDir is used; otherwise the default
+    install path of the selected year (C:\Program Files\Autodesk\Revit <year>).
+
+    The SDK is imported explicitly instead of using the Sdk="..." attribute on <Project>.
+    BaseIntermediateOutputPath must be known before Microsoft.Common.props is imported,
+    otherwise NuGet restore and the compiler disagree about where obj\ lives (MSB3539 /
+    NETSDK1004). It also keeps the 2025 and 2026 builds - both net8.0-windows - from
+    overwriting each other's intermediate files.
+  -->
+  <PropertyGroup>
+    <RevitYear Condition="'$(RevitYear)' == ''">2027</RevitYear>
+    <!-- Both must be set before Microsoft.Common.props (imported by Sdk.props) or MSBuild raises MSB3540. -->
+    <BaseIntermediateOutputPath>obj\Revit$(RevitYear)\</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+    <!--
+      The SDK only auto-excludes the current year's intermediate folder. Every year
+      shares one obj\ tree, so a 2026 build would otherwise glob the .g.cs files that
+      the 2025 build left in obj\Revit2025\ and fail with CS0102/CS0111 duplicates.
+      Exclude the whole obj\ and bin\ trees from the default item globs.
+    -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj\**;bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+
+  <PropertyGroup>
+    <!-- Revit 2025 and 2026 run on .NET 8; Revit 2027 runs on .NET 10. -->
+    <TargetFramework Condition="'$(RevitYear)' == '2025'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitYear)' == '2026'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(RevitYear)' == '2027'">net10.0-windows</TargetFramework>
+
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>x64</PlatformTarget>
+    <Platforms>x64</Platforms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>BoredpileRebarBuilder</AssemblyName>
+    <RootNamespace>BoredpileRebarBuilder</RootNamespace>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+
+    <!-- RevitDir keeps working as before; RevitApiDir takes precedence when set. -->
+    <RevitDir Condition="'$(RevitDir)' == ''">C:\Program Files\Autodesk\Revit $(RevitYear)</RevitDir>
+    <RevitApiDir Condition="'$(RevitApiDir)' == ''">$(RevitDir)</RevitApiDir>
+
+    <DefineConstants>$(DefineConstants);REVIT$(RevitYear)</DefineConstants>
+
+    <!-- Keep every Revit year in its own intermediate/output tree. -->
+    <OutputPath>bin\$(Configuration)\Revit$(RevitYear)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <!-- Revit 2027: reference the assemblies shipped with the local Revit install and never copy them. -->
+  <ItemGroup Condition="'$(RevitYear)' == '2027' And Exists('$(RevitApiDir)\RevitAPI.dll')">
+    <Reference Include="RevitAPI">
+      <HintPath>$(RevitApiDir)\RevitAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>$(RevitApiDir)\RevitAPIUI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Revit 2027 fallback: Revit is not installed on the build machine. -->
+  <ItemGroup Condition="'$(RevitYear)' == '2027' And !Exists('$(RevitApiDir)\RevitAPI.dll')">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2027.0.0" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2027.0.0" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Revit 2025 / 2026: compile against the matching NuGet reference assemblies. -->
+  <ItemGroup Condition="'$(RevitYear)' == '2025'">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2025.4.60" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2025.4.60" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(RevitYear)' == '2026'">
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="2026.4.10" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="2026.4.10" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <!-- Fail fast on a typo instead of silently building with no TargetFramework. -->
+  <Target Name="ValidateRevitYear" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(TargetFramework)' == ''"
+           Text="Unsupported RevitYear '$(RevitYear)'. Use 2025, 2026, or 2027 (dotnet build -p:RevitYear=2027)." />
+  </Target>
+
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+
+</Project>

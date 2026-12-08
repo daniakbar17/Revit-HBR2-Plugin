@@ -1,0 +1,139 @@
+{
+  "PresetName": "HBR2-Dia1800-P147S",
+  "CoverSideOverride_mm": 75.0,
+  "CoverBotOverride_mm": 75.0,
+  "UseHostCoverParameters": true,
+  "SpiralShapeName": "M_SP",
+  "Longitudinal": {
+    "BarCount": 16,
+    "StartAngle_deg": 0.0,
+    "BarDiameter_mm": 32.3,
+    "SpliceShiftDiameter_mm": 32.0,
+    "SpiralAllowance_mm": 16.0,
+    "LapLength_mm": 1600.0,
+    "MaxStockLength_mm": 12000.0,
+    "ProtrusionAboveTop_mm": 1600.0,
+    "ShapeName": "M_00",
+    "BottomBarTypeName": "B1a",
+    "TopBarTypeName": "B1",
+    "BottomTypeZoneHeight_mm": 19000.0,
+    "EnableTopStagger50Percent": true,
+    "SegmentationMode": "CustomSchedule",
+    "CustomSegments": [
+      {
+        "SegmentIndex": 1,
+        "BarTypeName": "B1a",
+        "Length_mm": 8500.0,
+        "OddBarLength_mm": 0.0,
+        "ApplyTangentialShift": false,
+        "PlaceSpliceSpiralAtStart": false
+      },
+      {
+        "SegmentIndex": 2,
+        "BarTypeName": "B1a",
+        "Length_mm": 12000.0,
+        "OddBarLength_mm": 0.0,
+        "ApplyTangentialShift": true,
+        "PlaceSpliceSpiralAtStart": false
+      },
+      {
+        "SegmentIndex": 3,
+        "BarTypeName": "B1",
+        "Length_mm": 6000.0,
+        "OddBarLength_mm": 0.0,
+        "ApplyTangentialShift": false,
+        "PlaceSpliceSpiralAtStart": true
+      },
+      {
+        "SegmentIndex": 4,
+        "BarTypeName": "B1",
+        "Length_mm": 12000.0,
+        "OddBarLength_mm": 0.0,
+        "ApplyTangentialShift": true,
+        "PlaceSpliceSpiralAtStart": true
+      },
+      {
+        "SegmentIndex": 5,
+        "BarTypeName": "B1",
+        "Length_mm": 12000.0,
+        "OddBarLength_mm": 10400.0,
+        "ApplyTangentialShift": false,
+        "PlaceSpliceSpiralAtStart": false
+      },
+      {
+        "SegmentIndex": 6,
+        "BarTypeName": "B1",
+        "Length_mm": 0.0,
+        "OddBarLength_mm": 0.0,
+        "ApplyTangentialShift": true,
+        "PlaceSpliceSpiralAtStart": true
+      }
+    ]
+  },
+  "SpiralZonesFromTop": [
+    {
+      "ZoneName": "Zona Atas (Confinement)",
+      "BarTypeName": "B2",
+      "BarDiameter_mm": 19.1,
+      "Height_mm": 5200.0,
+      "Pitch_mm": 70.0,
+      "BaseFinishingTurns": 0,
+      "TopFinishingTurns": 0
+    },
+    {
+      "ZoneName": "Zona Tengah",
+      "BarTypeName": "B2a",
+      "BarDiameter_mm": 15.9,
+      "Height_mm": 29325.0,
+      "Pitch_mm": 200.0,
+      "BaseFinishingTurns": 0,
+      "TopFinishingTurns": 0
+    },
+    {
+      "ZoneName": "Zona Bawah",
+      "BarTypeName": "B2b",
+      "BarDiameter_mm": 15.9,
+      "Height_mm": 0.0,
+      "Pitch_mm": 250.0,
+      "BaseFinishingTurns": 0,
+      "TopFinishingTurns": 0
+    }
+  ],
+  "SpliceSpiral": {
+    "Enabled": true,
+    "BarTypeName": "B2d",
+    "BarDiameter_mm": 15.9,
+    "ShapeName": "M_SP",
+    "Height_mm": 750.0,
+    "Pitch_mm": 250.0
+  },
+  "StiffenerRing": {
+    "Enabled": true,
+    "BarTypeName": "B3",
+    "BarDiameter_mm": 15.9,
+    "ShapeName": "M_T3",
+    "OverlapArcLengthA_mm": 1283.0,
+    "Spacing_mm": 3000.0,
+    "BottomOffsetFromPileBottom_mm": 1938.0,
+    "TopOffsetBelowPileTop_mm": 48.0
+  },
+  "TopDowel": {
+    "Enabled": true,
+    "BarTypeName": "B5",
+    "BarDiameter_mm": 19.1,
+    "ShapeName": "M_T10",
+    "EndHookTypeName": "Standard - 180 deg.",
+    "HookPointsInward": true,
+    "HeightAbovePileTop_mm": 2100.0,
+    "StartOffsetFromPileTop_mm": 0.0,
+    "PlacementMode": "AdjacentToMainBar",
+    "ExtraClearance_mm": 0.0
+  },
+  "Naming": {
+    "CommentTagPrefix": "BPBuilder:",
+    "ScheduleMark": "1",
+    "SetPartitionFromHostName": false,
+    "SetUnobscuredInActive3D": true,
+    "ReplaceExistingBuilderBars": true
+  }
+}
