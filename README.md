@@ -1,4 +1,4 @@
-# HBR 2 Rebar (`BoredpileRebarBuilder`)
+# HBR 2 Rebar
 
 Add-in Autodesk Revit untuk pembesian struktur jembatan secara parametrik dan deterministik: bored pile, pilecap, kolom/pier, pierhead, dan pedestal LRB. Semua tool berada dalam satu tab Ribbon **HBR 2 Rebar** dengan 4 panel dan 8 fitur, mulai dari pembuatan tulangan, view & sheet, anotasi otomatis, sampai bar bending schedule.
 
